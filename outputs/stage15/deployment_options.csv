@@ -1,0 +1,4 @@
+option,name,target_business,complexity,infrastructure,monitoring,cost_driver,scalability,suitable_maturity
+Option A,Lightweight scheduled batch,Small/growing e-commerce,Low,Python + cron/Task Scheduler + secure file storage,"CSV outputs, basic audit logs",Low,Limited (manual scaling),"Low maturity, limited data sources"
+Option B,Managed cloud data platform,Growing multi-source business,Medium,Cloud storage + warehouse + orchestration + secrets mgmt,"Centralised monitoring, secure CRM export",Medium,Moderate (managed scaling),"Multiple data sources, growing volume"
+Option C,Enterprise architecture,Large organisation,High,Orchestration + lakehouse + model registry + IAM,"Enterprise logging, audit, controlled APIs",High,High (enterprise scaling),"High governance, high volume, complex integrations"

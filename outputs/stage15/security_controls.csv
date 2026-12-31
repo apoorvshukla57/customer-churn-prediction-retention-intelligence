@@ -1,0 +1,15 @@
+control_id,category,description,scope,responsible_role,status
+encryption_transit,Security,TLS for all data transfer,All,Data engineering,proposed
+encryption_rest,Security,Encryption at rest for storage,All,Data engineering,proposed
+secrets_management,Security,"Centralised secrets manager, no hardcoded credentials",All,Data engineering,proposed
+rbac,Security,Role-based access control,All,Data governance,proposed
+least_privilege,Security,Least-privilege permissions,All,Data governance,proposed
+pii_minimisation,Privacy,Minimise personal data in downstream exports,CRM export,Data governance,proposed
+customer_id_protection,Privacy,Protect customer identifiers in exports,CRM export,Data governance,proposed
+data_retention,Privacy,Defined retention and deletion policy,All,Data governance,proposed
+audit_logging,Governance,Audit trail for all decisions and exports,All,Analytics owner,proposed
+secure_exports,Security,"Encrypted, access-controlled exports",CRM export,Data engineering,proposed
+env_separation,Governance,Dev/test/prod separation,All,Data engineering,proposed
+backup_recovery,Reliability,Backup and recovery procedures,All,Data engineering,proposed
+consent_check,Privacy,Marketing consent verified by receiving business system,CRM export,Data governance,proposed
+suppression_lists,Privacy,Suppression lists checked before contact,CRM export,Marketing owner,proposed

@@ -1,0 +1,32 @@
+publication_claim,source_stage,source_artifact,supporting_field,claim_type,qualification
+"63,932 customer-snapshot observations",Stage 5 features,customer_snapshot_features.csv,row count,measured,Not unique customers
+"5,117 unique customers",Stage 5 features,customer_snapshot_features.csv,customer_id nunique,measured,Across all snapshots
+"24,637 P4-eligible observations",Stage 5+6,merged features+labels,p4_eligible count,measured,May 2010-Aug 2011
+"3,146 unique P4 customers",Stage 5+6,merged features+labels,customer_id nunique (P4),measured,
+16 monthly snapshots,Stage 5,snapshot_timestamp,distinct months,measured,
+120-day operational churn definition,Stage 6,churn_labels_120d.csv,churn_120d,measured,"No qualifying purchase in (S, S+120d]"
+9 approved behavioural features,Stage 5,customer_snapshot_features.csv,feature columns,measured,
+Final holdout AP 0.479864,Stage 9,final_metrics.json,average_precision,measured,P4 final test May-Aug 2011
+ROC-AUC 0.766378,Stage 9,final_metrics.json,roc_auc,measured,
+Top-20% precision 0.493728,Stage 9,final_metrics.json,top20_overall.precision,measured,"Per-snapshot ceiling rule, pooled"
+Top-20% recall 0.423846,Stage 9,final_metrics.json,top20_overall.recall,measured,
+Top-20% lift 2.115813,Stage 9,final_metrics.json,top20_overall.lift,measured,
+Brier score 0.152770,Stage 9,final_metrics.json,brier,measured,Diagnostic; uncalibrated
+Log loss 0.463543,Stage 9,final_metrics.json,log_loss,measured,Diagnostic; uncalibrated
+AP CI 0.442333-0.520135,Stage 8/9,bootstrap evaluation,customer-clustered bootstrap,measured,
+Segment: higher risk/higher value 98,Stage 10,segment_summary.csv,observations,measured,Retrospective churn 0.5102
+"Segment: higher risk/lower value 1,018",Stage 10,segment_summary.csv,observations,measured,Retrospective churn 0.4921
+"Segment: lower risk/higher value 2,594",Stage 10,segment_summary.csv,observations,measured,Retrospective churn 0.1091
+"Segment: lower risk/lower value 1,861",Stage 10,segment_summary.csv,observations,measured,Retrospective churn 0.2504
+Historical value threshold GBP 996.98,Stage 10,historical_value_summary.json,median_threshold,measured,Training-derived boundary
+"Scenario conservative -GBP 13,000",Stage 11,scenario_summary.csv,expected_net_value,simulated,Assumed inputs
+"Scenario base +GBP 5,000",Stage 11,scenario_summary.csv,expected_net_value,simulated,Assumed inputs
+"Scenario optimistic +GBP 15,000",Stage 11,scenario_summary.csv,expected_net_value,simulated,Assumed inputs
+Break-even 15% retention improvement,Stage 11,scenario_summary.csv,break_even_retention_improvement,simulated,c/M = 15/100
+Global capacity 200,Stage 12,decision_summary.csv,global_capacity,proposed,Reference example
+Allocation: higher risk/higher value 98,Stage 12,campaign_shortlist.csv,customer_segment count,proposed,Not executed
+Allocation: higher risk/lower value 102,Stage 12,campaign_shortlist.csv,customer_segment count,proposed,Not executed
+Allocation: lower risk segments 0,Stage 12,campaign_shortlist.csv,customer_segment count,proposed,Not executed
+Six monitoring domains,Stage 14,monitoring_framework.json,six_domains,proposed,Design only
+Three deployment options,Stage 15,deployment_options.csv,option,proposed,Design only
+Five-phase roadmap,Stage 15,implementation_roadmap.csv,phase,proposed,Design only

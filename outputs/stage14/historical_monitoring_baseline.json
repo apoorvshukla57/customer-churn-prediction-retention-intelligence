@@ -1,0 +1,204 @@
+{
+  "created_utc": "2026-12-30T16:41:30.620715+00:00",
+  "reference_population": "P4 train (May-Dec 2010)",
+  "reference_n": 11999,
+  "monitoring_population": "P4 test (May-Aug 2011)",
+  "monitoring_n": 5571,
+  "feature_reference_stats": {
+    "recency_days": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 1.0,
+      "max": 175.0,
+      "median": 27.0,
+      "mean": 36.89674139511626,
+      "p05": 2.0,
+      "p95": 107.0,
+      "p25": 11.0,
+      "p75": 53.0
+    },
+    "freq_dates_90": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 0.0,
+      "max": 45.0,
+      "median": 2.0,
+      "mean": 2.113009417451454,
+      "p05": 0.0,
+      "p95": 5.0,
+      "p25": 1.0,
+      "p75": 2.0
+    },
+    "freq_dates_180": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 2.0,
+      "max": 74.0,
+      "median": 3.0,
+      "mean": 3.953746145512126,
+      "p05": 2.0,
+      "p95": 9.0,
+      "p25": 2.0,
+      "p75": 4.0
+    },
+    "invoices_180": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 2.0,
+      "max": 117.0,
+      "median": 3.0,
+      "mean": 4.4946245520460035,
+      "p05": 2.0,
+      "p95": 11.0,
+      "p25": 2.0,
+      "p75": 5.0
+    },
+    "revenue_180": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 3.232778730037192,
+      "max": 12.024337256906083,
+      "median": 6.905733236030499,
+      "mean": 6.990827839469627,
+      "p05": 5.607418406373117,
+      "p95": 8.648149870872313,
+      "p25": 6.381688711139004,
+      "p75": 7.509992577570559
+    },
+    "avg_invoice_value_180": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 8.033333333333333,
+      "max": 13280.46,
+      "median": 311.575,
+      "mean": 404.1737936526068,
+      "p05": 110.935,
+      "p95": 981.0133333333334,
+      "p25": 203.65,
+      "p75": 454.33525000000003
+    },
+    "median_gap_days": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 1.0,
+      "max": 181.0,
+      "median": 42.0,
+      "mean": 49.41895157929827,
+      "p05": 9.0,
+      "p95": 118.0,
+      "p25": 24.0,
+      "p75": 68.0
+    },
+    "tenure_days": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 2.0,
+      "max": 365.0,
+      "median": 178.0,
+      "mean": 190.40820068339028,
+      "p05": 56.0,
+      "p95": 335.0,
+      "p25": 132.0,
+      "p75": 256.0,
+      "training_median": 178.0,
+      "training_max": 365.0
+    },
+    "product_breadth_180": {
+      "n": 11999,
+      "non_null": 11999,
+      "missing_rate": 0.0,
+      "min": 1.0,
+      "max": 1242.0,
+      "median": 48.0,
+      "mean": 66.43511959329945,
+      "p05": 8.0,
+      "p95": 178.0,
+      "p25": 27.0,
+      "p75": 84.0
+    }
+  },
+  "tenure_extrapolation": {
+    "training_median_tenure": 178.0,
+    "training_max_tenure": 365.0,
+    "test_rows_exceeding_training_max": 3560,
+    "test_tenure_max": 608.0
+  },
+  "risk_score_reference": {
+    "mean": 0.19436185191839092,
+    "median": 0.1671502769498652,
+    "p05": 0.01666156141833695,
+    "p95": 0.4614113418942825
+  },
+  "segment_reference": [
+    {
+      "customer_segment": "higher_risk_higher_value",
+      "observations": 98,
+      "percentage": 0.0175910967510321,
+      "customers": 65,
+      "historical_revenue_total": 277018.49,
+      "historical_revenue_median": 1325.41,
+      "historical_revenue_mean": 2826.719285714285,
+      "risk_score_median": 0.370066717425162,
+      "risk_score_mean": 0.3889442919796619
+    },
+    {
+      "customer_segment": "higher_risk_lower_value",
+      "observations": 1018,
+      "percentage": 0.1827320050260276,
+      "customers": 600,
+      "historical_revenue_total": 467087.39,
+      "historical_revenue_median": 448.27,
+      "historical_revenue_mean": 458.8284774066798,
+      "risk_score_median": 0.4098643767707692,
+      "risk_score_mean": 0.4192286884868337
+    },
+    {
+      "customer_segment": "lower_risk_higher_value",
+      "observations": 2594,
+      "percentage": 0.4656255609405851,
+      "customers": 923,
+      "historical_revenue_total": 9315577.07,
+      "historical_revenue_median": 1831.495,
+      "historical_revenue_mean": 3591.2016461063995,
+      "risk_score_median": 0.0813712072101565,
+      "risk_score_mean": 0.0977870534152539
+    },
+    {
+      "customer_segment": "lower_risk_lower_value",
+      "observations": 1861,
+      "percentage": 0.334051337282355,
+      "customers": 883,
+      "historical_revenue_total": 1187356.9500000002,
+      "historical_revenue_median": 650.02,
+      "historical_revenue_mean": 638.0209296077379,
+      "risk_score_median": 0.1957619128092406,
+      "risk_score_mean": 0.1957221466870411
+    }
+  ],
+  "campaign_reference": {
+    "global_capacity": 200,
+    "selected_count": 200,
+    "by_segment": {
+      "higher_risk_lower_value": 102,
+      "higher_risk_higher_value": 98
+    }
+  },
+  "outcome_reference": {
+    "final_holdout_AP": 0.47986400011275165,
+    "final_holdout_ROC_AUC": 0.7663777173423626,
+    "final_holdout_top20_precision": 0.49372759856630827,
+    "final_holdout_top20_recall": 0.4238461538461539,
+    "final_holdout_top20_lift": 2.115812655086849,
+    "final_holdout_brier": 0.15276977069503092,
+    "final_holdout_log_loss": 0.46354338570501336,
+    "final_holdout_n": 5571
+  }
+}

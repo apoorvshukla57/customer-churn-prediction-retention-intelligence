@@ -1,0 +1,10 @@
+metric,value
+run_id,f1a68c9e-3c2b-49d0-b7f7-3c4ddf64570a
+run_timestamp_utc,2026-12-30T13:46:43.824764+00:00
+capacity_scope,global
+global_capacity,200
+per_segment_capacity,None
+stage10_population,5571
+eligible_population,5571
+excluded_population,0
+selected_population,200

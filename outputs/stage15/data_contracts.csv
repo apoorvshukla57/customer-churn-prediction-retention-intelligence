@@ -1,0 +1,43 @@
+contract,field,data_type,required_optional,definition,source_component,destination_component,schema_version
+raw_transaction_input,transaction_id,string,Required,Unique transaction identifier,Data ingestion,Data preparation,v1.0
+raw_transaction_input,customer_id,integer,Required,Customer identifier,Data ingestion,Data preparation,v1.0
+raw_transaction_input,invoice_date,datetime,Required,Transaction timestamp,Data ingestion,Data preparation,v1.0
+raw_transaction_input,quantity,integer,Required,Units purchased,Data ingestion,Data preparation,v1.0
+raw_transaction_input,price,float,Required,Unit price (GBP),Data ingestion,Data preparation,v1.0
+raw_transaction_input,stock_code,string,Required,Product code,Data ingestion,Data preparation,v1.0
+customer_snapshot_features,customer_id,integer,Required,Customer identifier,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,snapshot_timestamp,datetime,Required,Snapshot origin date,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,recency_days,integer,Required,Days since last purchase,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,freq_dates_90,integer,Required,Distinct purchase dates in 90 days,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,freq_dates_180,integer,Required,Distinct purchase dates in 180 days,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,invoices_180,integer,Required,Invoice count in 180 days,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,revenue_180,float,Required,Merchandise revenue in 180 days (GBP),Feature engineering,Model scoring,v1.0
+customer_snapshot_features,avg_invoice_value_180,float,Required,Average invoice value,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,median_gap_days,float,Optional,Median gap between purchases (nullable),Feature engineering,Model scoring,v1.0
+customer_snapshot_features,tenure_days,integer,Required,Customer tenure in days,Feature engineering,Model scoring,v1.0
+customer_snapshot_features,product_breadth_180,integer,Required,Distinct products in 180 days,Feature engineering,Model scoring,v1.0
+model_scoring_output,customer_id,integer,Required,Customer identifier,Model scoring,Segmentation,v1.0
+model_scoring_output,snapshot_timestamp,datetime,Required,Snapshot date,Model scoring,Segmentation,v1.0
+model_scoring_output,predicted_probability,float,Required,Uncalibrated risk score (ranking only),Model scoring,Segmentation,v1.0
+model_scoring_output,model_version,string,Required,Model artifact version ID,Model scoring,Segmentation,v1.0
+model_scoring_output,scoring_timestamp,datetime,Required,When scoring occurred,Model scoring,Segmentation,v1.0
+segmentation_output,customer_segment,string,Required,One of 4 canonical segments,Segmentation,Decision engine,v1.0
+segmentation_output,risk_category,string,Required,higher_risk / lower_risk,Segmentation,Decision engine,v1.0
+segmentation_output,value_category,string,Required,higher_value / lower_value,Segmentation,Decision engine,v1.0
+decision_output,customer_id,integer,Required,Customer identifier,Decision engine,CRM export,v1.0
+decision_output,snapshot_timestamp,datetime,Required,Snapshot date,Decision engine,CRM export,v1.0
+decision_output,customer_segment,string,Required,Canonical segment,Decision engine,CRM export,v1.0
+decision_output,proposed_action_category,string,Required,Proposed action (not executed),Decision engine,CRM export,v1.0
+decision_output,reason_code,string,Required,Decision reason code,Decision engine,CRM export,v1.0
+decision_output,decision_timestamp,datetime,Required,When decision was made,Decision engine,CRM export,v1.0
+decision_output,eligibility_status,string,Required,eligible / excluded,Decision engine,CRM export,v1.0
+decision_output,approval_status,string,Required,pending / approved / rejected,Decision engine,CRM export,v1.0
+crm_export,customer_id,integer,Required,Customer identifier,CRM export,CRM system,v1.0
+crm_export,snapshot_date,date,Required,Snapshot date,CRM export,CRM system,v1.0
+crm_export,risk_value_segment,string,Required,Canonical segment,CRM export,CRM system,v1.0
+crm_export,proposed_action,string,Required,Proposed action category,CRM export,CRM system,v1.0
+crm_export,reason_code,string,Required,Decision reason,CRM export,CRM system,v1.0
+crm_export,model_version,string,Required,Model version,CRM export,CRM system,v1.0
+crm_export,decision_timestamp,datetime,Required,Decision timestamp,CRM export,CRM system,v1.0
+crm_export,eligibility_status,string,Required,Eligibility status,CRM export,CRM system,v1.0
+crm_export,approval_status,string,Required,Approval status,CRM export,CRM system,v1.0

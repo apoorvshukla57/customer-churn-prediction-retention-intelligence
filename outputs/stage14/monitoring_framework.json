@@ -1,0 +1,79 @@
+{
+  "stage": "14",
+  "purpose": "monitoring and model governance framework (design + historical demonstration)",
+  "deployment_claim": "No live deployment, dashboard, or production monitoring is claimed. This is a design and historical demonstration.",
+  "six_domains": [
+    "A_data_quality",
+    "B_feature_population_drift",
+    "C_model_behaviour",
+    "D_outcome_performance",
+    "E_segment_decision",
+    "F_governance_ownership"
+  ],
+  "domains": {
+    "A_data_quality": {
+      "description": "Missing fields, duplicates, invalid IDs, invalid feature values, negative revenue, invalid recency/tenure, unexpected categoricals, structural missingness changes, volume changes, schema changes.",
+      "structural_missingness": "median_gap_days is structurally nullable (single-purchase customers). Expected missingness is not a defect; unexpected rate changes are."
+    },
+    "B_feature_population_drift": {
+      "description": "Drift monitoring for all 9 approved model features against the approved P4 training reference population.",
+      "features": [
+        "recency_days",
+        "freq_dates_90",
+        "freq_dates_180",
+        "invoices_180",
+        "revenue_180",
+        "avg_invoice_value_180",
+        "median_gap_days",
+        "tenure_days",
+        "product_breadth_180"
+      ],
+      "metrics": [
+        "PSI",
+        "SMD",
+        "median/percentile change",
+        "missingness rate change",
+        "out-of-training-range count"
+      ],
+      "tenure_extrapolation": {
+        "training_median_tenure_days": 178.0,
+        "training_max_tenure_days": 365.0,
+        "final_test_rows_exceeding_training_max": 3560,
+        "policy": "Document as known limitation. Alert when count exceeds historical baseline. Do not auto-retrain. Review with business decision-maker."
+      }
+    },
+    "C_model_behaviour": {
+      "description": "Risk-score distribution, concentration, ranking stability, higher-risk share under top-20% per-snapshot rule, segment composition, customer overlap, prediction failures.",
+      "probability_note": "Risk scores are uncalibrated ranking scores, not reliable individual churn probabilities."
+    },
+    "D_outcome_performance": {
+      "description": "Delayed 120-day outcome monitoring on matured cohorts only.",
+      "label_definition": "No qualifying merchandise purchase during (S, S+120 days].",
+      "matured_cohort_rule": "A cohort is mature only when S+120 days <= evaluation date. Immature cohorts excluded.",
+      "min_sample_size": 200,
+      "metrics": [
+        "matured_label_coverage",
+        "churn_rate",
+        "AP",
+        "ROC-AUC",
+        "top-20% precision/recall/lift",
+        "Brier",
+        "log loss (diagnostics)"
+      ],
+      "uncalibrated_note": "Brier and log loss are diagnostics only; scores are uncalibrated."
+    },
+    "E_segment_decision": {
+      "description": "Segment counts/shares, selected vs eligible, capacity utilisation, allocation by segment, historical-value distributions, exclusions, action categories.",
+      "capacity_reference": "Global capacity of 200 is an example reference, not a universal business requirement.",
+      "segment_churn_note": "Segment-level historical churn is observed outcome, not intervention response rate."
+    },
+    "F_governance": {
+      "description": "Ownership, frequency, escalation, review, approval, audit retention, change control, retraining triggers, rollback."
+    }
+  },
+  "model_change_policy": {
+    "retraining": "Requires business decision-maker approval and model review. Not automatic.",
+    "threshold_change": "Separate from retraining; requires analytics owner + business approval.",
+    "campaign_policy_change": "Separate from model changes; requires marketing owner + business approval."
+  }
+}

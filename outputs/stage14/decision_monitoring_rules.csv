@@ -1,0 +1,13 @@
+rule_id,domain,check,metric,cadence,warning_level,warning_threshold,critical_level,critical_threshold,purpose,responsible_role,threshold_status
+segment_count_share,Decision monitoring,Segment counts and shares,count_share,monthly,warning,0.05,critical,0.1,Four risk/value segment counts and shares,marketing_retention_owner,proposed
+selected_vs_eligible,Decision monitoring,Selected versus eligible customers,ratio,per campaign,warning,0.05,critical,0.1,Selection ratio by segment,marketing_retention_owner,proposed
+capacity_utilisation,Decision monitoring,Capacity utilisation,utilisation,per campaign,warning,0.9,critical,1.0,"Global capacity example 200 is a reference, not a universal requirement",marketing_retention_owner,proposed
+allocation_by_segment,Decision monitoring,Allocation by segment,share,per campaign,warning,0.1,critical,0.2,Share of selected contacts by segment,marketing_retention_owner,proposed
+historical_value_distribution,Decision monitoring,Historical-value distribution change,distribution_change,monthly,warning,0.1,critical,0.25,Historical revenue distribution by segment,marketing_retention_owner,proposed
+excluded_customers,Decision monitoring,Customers excluded from eligibility,exclusion_count,per campaign,warning,1.0,critical,5.0,Exclusion reasons and counts,marketing_retention_owner,proposed
+action_category_change,Decision monitoring,Proposed action category changes,category_share_change,per campaign,warning,0.1,critical,0.2,Changes in proposed action categories,marketing_retention_owner,proposed
+duplicate_selection,Decision monitoring,Duplicate campaign selections,duplicate_count,per campaign,warning,0.0,critical,0.0,Same customer-snapshot selected twice,marketing_retention_owner,proposed
+selection_reconciliation,Decision monitoring,Selection reconciliation,recon_diff,per campaign,warning,0.0,critical,0.0,Selected count must reconcile to capacity,marketing_retention_owner,proposed
+missing_customer_id,Decision monitoring,Missing customer identifiers in shortlist,missing_count,per campaign,warning,0.0,critical,0.0,Shortlist must contain customer_id,marketing_retention_owner,proposed
+invalid_risk_value_class,Decision monitoring,Invalid risk/value classifications,invalid_count,per campaign,warning,0.0,critical,0.0,Invalid segment or risk/value class,marketing_retention_owner,proposed
+unapproved_contact_eligibility,Decision monitoring,Unapproved contact eligibility assumptions,assumption_flag,per campaign,warning,0.0,critical,0.0,No contact without approved eligibility and consent process,data_governance_privacy_owner,proposed

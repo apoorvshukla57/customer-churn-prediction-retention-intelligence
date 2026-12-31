@@ -1,0 +1,37 @@
+{
+  "currency": "GBP",
+  "campaign_cost_formula": "N x c",
+  "incremental_retained_customers_formula": "N x \u0394r",
+  "incremental_contribution_formula": "N x \u0394r x M",
+  "expected_net_value_formula": "N x (\u0394r x M - c)",
+  "break_even_delta_r_formula": "c / M",
+  "default_scenarios": [
+    {
+      "name": "conservative",
+      "eligible_customers": 1000,
+      "campaign_capacity": 1200,
+      "intervention_cost_per_customer": 15.0,
+      "incremental_retention_improvement": 0.02,
+      "contribution_margin_per_retained_customer": 100.0
+    },
+    {
+      "name": "base",
+      "eligible_customers": 1000,
+      "campaign_capacity": 1200,
+      "intervention_cost_per_customer": 15.0,
+      "incremental_retention_improvement": 0.2,
+      "contribution_margin_per_retained_customer": 100.0
+    },
+    {
+      "name": "optimistic",
+      "eligible_customers": 1000,
+      "campaign_capacity": 1200,
+      "intervention_cost_per_customer": 15.0,
+      "incremental_retention_improvement": 0.3,
+      "contribution_margin_per_retained_customer": 100.0
+    }
+  ],
+  "margin_methodology_note": "contribution margin per retained customer is an explicitly stated illustrative assumption. It is not derived from historical revenue, observed intervention response, or final-test churn labels.",
+  "risk_response_note": "predicted churn risk is a relative ranking score; it is not interpreted as intervention responsiveness.",
+  "segment_capacity_scope_note": "segment_scenarios.csv uses per_segment capacity_scope: each segment independently has campaign_capacity=200, producing total contacts of 698 across all four segments. segment_scenarios_global_capacity.csv uses global capacity_scope: total_capacity=200 is allocated across segments deterministically by risk_category order (higher_risk first), then segment name ascending, producing total contacts of exactly 200."
+}

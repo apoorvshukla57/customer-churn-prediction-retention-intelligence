@@ -1,0 +1,5 @@
+temporal_split,period,observations,unique_customers,churn_count,churn_rate,cohort
+train,May–Dec 2010,11999,2515,3178,0.2649,P4 primary
+purged,Jan–Apr 2011,7067,2183,2593,0.3669,P4 primary
+test,May–Aug 2011,5571,1947,1300,0.2334,P4 primary
+all_p4,May 2010–Aug 2011,24637,3146,7071,0.287,P4 primary

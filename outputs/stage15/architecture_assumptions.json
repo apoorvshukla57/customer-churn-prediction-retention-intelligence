@@ -1,0 +1,17 @@
+{
+  "stage": "15",
+  "deployment_claim": "Design only; no live deployment or integration.",
+  "assumptions": [
+    "Batch ingestion is sufficient for the 120-day churn definition.",
+    "Model scores are ranking scores, not calibrated probabilities.",
+    "Global capacity of 200 is a reference example, not a universal requirement.",
+    "CRM consent and suppression checks are performed by the receiving business system.",
+    "No customer contact occurs without human approval.",
+    "Feature definitions and historical windows are preserved from Stages 5-9."
+  ],
+  "limitations": [
+    "No exact cloud costs provided (cost drivers only).",
+    "No live integration tested.",
+    "Three deployment options compared; only Option A recommended initially."
+  ]
+}

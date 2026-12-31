@@ -1,0 +1,128 @@
+{
+  "stage": "10B",
+  "analytical_population": "approved Stage 9 P4 final-test predictions, May-August 2011",
+  "observations": 5571,
+  "customers": 1947,
+  "snapshots": [
+    "2011-05-01",
+    "2011-06-01",
+    "2011-07-01",
+    "2011-08-01"
+  ],
+  "risk_classification": {
+    "method": "top 20% of predicted_probability within each snapshot; tie-break customer_id ascending; ceiling capacity",
+    "higher_risk_observations": 1116,
+    "lower_risk_observations": 4455
+  },
+  "value_threshold": {
+    "threshold_source": "median reconstructed 180-day historical merchandise revenue among approved P4 training observations (May-December 2010)",
+    "training_population": 11999,
+    "training_customers": 2515,
+    "median_threshold": 996.98,
+    "higher_value_observations_training": 6000,
+    "lower_value_observations_training": 5999,
+    "equality_rule": "revenue equal to threshold is assigned to higher_value",
+    "currency": "GBP (raw invoice Price * Quantity, merchandise only)",
+    "revenue_definition": "sum of qualifying merchandise line revenue in [S-180 days, S)"
+  },
+  "segments": [
+    {
+      "customer_segment": "higher_risk_higher_value",
+      "observations": 98,
+      "percentage": 0.01759109675103213,
+      "customers": 65,
+      "historical_revenue_total": 277018.49,
+      "historical_revenue_median": 1325.41,
+      "historical_revenue_mean": 2826.7192857142854,
+      "risk_score_median": 0.37006671742516206,
+      "risk_score_mean": 0.3889442919796619
+    },
+    {
+      "customer_segment": "higher_risk_lower_value",
+      "observations": 1018,
+      "percentage": 0.18273200502602766,
+      "customers": 600,
+      "historical_revenue_total": 467087.39,
+      "historical_revenue_median": 448.27,
+      "historical_revenue_mean": 458.8284774066798,
+      "risk_score_median": 0.40986437677076926,
+      "risk_score_mean": 0.41922868848683376
+    },
+    {
+      "customer_segment": "lower_risk_higher_value",
+      "observations": 2594,
+      "percentage": 0.46562556094058516,
+      "customers": 923,
+      "historical_revenue_total": 9315577.07,
+      "historical_revenue_median": 1831.495,
+      "historical_revenue_mean": 3591.2016461063995,
+      "risk_score_median": 0.0813712072101565,
+      "risk_score_mean": 0.09778705341525397
+    },
+    {
+      "customer_segment": "lower_risk_lower_value",
+      "observations": 1861,
+      "percentage": 0.33405133728235503,
+      "customers": 883,
+      "historical_revenue_total": 1187356.9500000002,
+      "historical_revenue_median": 650.02,
+      "historical_revenue_mean": 638.0209296077379,
+      "risk_score_median": 0.1957619128092406,
+      "risk_score_mean": 0.19572214668704116
+    }
+  ],
+  "risk_summary": [
+    {
+      "risk_category": "higher_risk",
+      "observations": 1116,
+      "percentage": 0.20032310177705978,
+      "historical_revenue_median": 477.59000000000003,
+      "historical_revenue_mean": 666.761541218638,
+      "risk_score_median": 0.4054800325979717
+    },
+    {
+      "risk_category": "lower_risk",
+      "observations": 4455,
+      "percentage": 0.7996768982229402,
+      "historical_revenue_median": 1161.75,
+      "historical_revenue_mean": 2357.5609472502806,
+      "risk_score_median": 0.1292147155062214
+    }
+  ],
+  "retrospective_segments": [
+    {
+      "customer_segment": "higher_risk_higher_value",
+      "observations": 98,
+      "churn_count": 50,
+      "non_churn_count": 48,
+      "observed_churn_rate": 0.5102040816326531
+    },
+    {
+      "customer_segment": "higher_risk_lower_value",
+      "observations": 1018,
+      "churn_count": 501,
+      "non_churn_count": 517,
+      "observed_churn_rate": 0.49214145383104124
+    },
+    {
+      "customer_segment": "lower_risk_higher_value",
+      "observations": 2594,
+      "churn_count": 283,
+      "non_churn_count": 2311,
+      "observed_churn_rate": 0.10909791827293755
+    },
+    {
+      "customer_segment": "lower_risk_lower_value",
+      "observations": 1861,
+      "churn_count": 466,
+      "non_churn_count": 1395,
+      "observed_churn_rate": 0.25040300913487373
+    }
+  ],
+  "historical_revenue_reconciliation_max_abs_diff": 2.6193447411060333e-10,
+  "notes": [
+    "risk_score is the uncalibrated Stage 9 ranking score; it is not a reliable individual churn probability.",
+    "historical_revenue_180 is historical merchandise revenue only, not lifetime value, future value, profit or contribution margin.",
+    "retrospective churn labels were joined only after segmentation and are used only for aggregate evaluation."
+  ]
+}

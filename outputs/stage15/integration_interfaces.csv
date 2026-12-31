@@ -1,0 +1,7 @@
+interface_id,system,mechanism,cadence,requirement,payload
+transaction_source,E-commerce platform,Batch CSV/API/DB,Daily,Mandatory,Raw transactions
+customer_source,Customer DB,Batch DB extract,Daily,Mandatory,Customer identity
+product_source,Product catalogue,Batch file/API,Weekly,Mandatory,Product metadata
+crm_export,CRM/marketing platform,Controlled CSV or secure API,Per campaign cycle,Mandatory,Decision shortlist
+monitoring_output,Monitoring store,Internal file/DB,Monthly,Mandatory,Monitoring metrics
+reporting_output,Reporting store,Internal file,Monthly,Mandatory,Executive reports

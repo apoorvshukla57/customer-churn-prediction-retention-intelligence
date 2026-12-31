@@ -1,0 +1,14 @@
+metric_group,metric,value,population,period,metric_type
+ranking,Average Precision,0.479864,P4 final test,May–Aug 2011,predicted
+ranking,ROC-AUC,0.766378,P4 final test,May–Aug 2011,predicted
+ranking,Top-20% Precision,0.493728,P4 final test,May–Aug 2011,predicted
+ranking,Top-20% Recall,0.423846,P4 final test,May–Aug 2011,predicted
+ranking,Top-20% Lift,2.1158,P4 final test,May–Aug 2011,predicted
+threshold,Precision @ 0.5,0.653595,P4 final test,May–Aug 2011,predicted
+threshold,Recall @ 0.5,0.076923,P4 final test,May–Aug 2011,predicted
+threshold,F1 @ 0.5,0.137646,P4 final test,May–Aug 2011,predicted
+probability_quality,Brier score,0.15277,P4 final test,May–Aug 2011,predicted
+probability_quality,Log loss,0.463543,P4 final test,May–Aug 2011,predicted
+sample,Test observations,5571.0,P4 final test,May–Aug 2011,observed
+sample,Test customers,1947.0,P4 final test,May–Aug 2011,observed
+sample,Test churn rate,0.233351,P4 final test,May–Aug 2011,observed

@@ -1,0 +1,30 @@
+rule_id,domain,check,metric,cadence,warning_level,warning_threshold,critical_level,critical_threshold,purpose,responsible_role,threshold_status
+psi_recency_days,Feature drift,PSI for recency_days,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_recency_days,Feature drift,Standardised mean difference for recency_days,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_recency_days,Feature drift,Out-of-training-range count for recency_days,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_freq_dates_90,Feature drift,PSI for freq_dates_90,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_freq_dates_90,Feature drift,Standardised mean difference for freq_dates_90,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_freq_dates_90,Feature drift,Out-of-training-range count for freq_dates_90,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_freq_dates_180,Feature drift,PSI for freq_dates_180,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_freq_dates_180,Feature drift,Standardised mean difference for freq_dates_180,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_freq_dates_180,Feature drift,Out-of-training-range count for freq_dates_180,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_invoices_180,Feature drift,PSI for invoices_180,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_invoices_180,Feature drift,Standardised mean difference for invoices_180,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_invoices_180,Feature drift,Out-of-training-range count for invoices_180,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_revenue_180,Feature drift,PSI for revenue_180,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_revenue_180,Feature drift,Standardised mean difference for revenue_180,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_revenue_180,Feature drift,Out-of-training-range count for revenue_180,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_avg_invoice_value_180,Feature drift,PSI for avg_invoice_value_180,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_avg_invoice_value_180,Feature drift,Standardised mean difference for avg_invoice_value_180,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_avg_invoice_value_180,Feature drift,Out-of-training-range count for avg_invoice_value_180,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_median_gap_days,Feature drift,PSI for median_gap_days,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_median_gap_days,Feature drift,Standardised mean difference for median_gap_days,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_median_gap_days,Feature drift,Out-of-training-range count for median_gap_days,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_tenure_days,Feature drift,PSI for tenure_days,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_tenure_days,Feature drift,Standardised mean difference for tenure_days,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_tenure_days,Feature drift,Out-of-training-range count for tenure_days,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+psi_product_breadth_180,Feature drift,PSI for product_breadth_180,psi,monthly,warning,0.1,critical,0.25,Distribution shift vs approved training reference,analytics_model_owner,proposed
+smd_product_breadth_180,Feature drift,Standardised mean difference for product_breadth_180,smd,monthly,warning,0.2,critical,0.5,Mean shift vs approved training reference,analytics_model_owner,proposed
+oor_product_breadth_180,Feature drift,Out-of-training-range count for product_breadth_180,count,monthly,warning,1.0,critical,10.0,Values outside training min/max,analytics_model_owner,proposed
+tenure_extrapolation,Feature drift,Tenure exceeding training maximum (365 days),count,monthly,warning,1.0,critical,100.0,"Known tenure extrapolation: training max 365 days; test had 3,560 rows exceeding",analytics_model_owner,historically_observed
+missingness_change,Feature drift,Missingness rate change in structurally nullable features,rate_change,monthly,warning,0.05,critical,0.15,median_gap_days is structurally nullable,analytics_model_owner,proposed

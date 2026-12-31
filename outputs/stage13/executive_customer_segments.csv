@@ -1,0 +1,5 @@
+customer_segment,segment_label,observations,share_of_population,unique_customers,historical_revenue_total,historical_revenue_median,historical_revenue_mean,risk_score_median,retrospective_churn_rate
+higher_risk_higher_value,Higher Risk Higher Value,98,0.0176,65,277018.49,1325.41,2826.72,0.370067,0.510204
+higher_risk_lower_value,Higher Risk Lower Value,1018,0.1827,600,467087.39,448.27,458.83,0.409864,0.492141
+lower_risk_higher_value,Lower Risk Higher Value,2594,0.4656,923,9315577.07,1831.49,3591.2,0.081371,0.109098
+lower_risk_lower_value,Lower Risk Lower Value,1861,0.3341,883,1187356.95,650.02,638.02,0.195762,0.250403

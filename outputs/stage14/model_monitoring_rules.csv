@@ -1,0 +1,8 @@
+rule_id,domain,check,metric,cadence,warning_level,warning_threshold,critical_level,critical_threshold,purpose,responsible_role,threshold_status
+risk_score_mean_shift,Model behaviour,Risk-score mean change,mean_change,monthly,warning,0.02,critical,0.05,Mean risk score shift,analytics_model_owner,proposed
+risk_score_median_shift,Model behaviour,Risk-score median change,median_change,monthly,warning,0.02,critical,0.05,Median risk score shift,analytics_model_owner,proposed
+higher_risk_share_change,Model behaviour,Share classified higher risk (top-20% per snapshot),share_change,monthly,warning,0.03,critical,0.07,Share of customers in higher-risk group under approved rule,analytics_model_owner,proposed
+segment_composition_change,Model behaviour,Segment share change,share_change,monthly,warning,0.05,critical,0.1,Four risk/value segment shares,analytics_model_owner,proposed
+score_concentration,Model behaviour,Score concentration / ranking stability,concentration_change,monthly,warning,0.1,critical,0.25,Top-decile score mass change,analytics_model_owner,proposed
+invalid_score,Model behaviour,Invalid or missing risk scores,invalid_count,per snapshot,warning,0.0,critical,0.0,NaN/Inf/out-of-range scores,analytics_model_owner,proposed
+prediction_failure,Model behaviour,Prediction failures,failure_count,per snapshot,warning,0.0,critical,0.0,Scoring errors or missing predictions,analytics_model_owner,proposed

@@ -1,0 +1,47 @@
+{
+  "stage": "12",
+  "run_id": "f1a68c9e-3c2b-49d0-b7f7-3c4ddf64570a",
+  "run_timestamp_utc": "2026-12-30T13:46:43.824764+00:00",
+  "purpose": "retention decision engine - deterministic customer prioritisation",
+  "capacity_scope": "global",
+  "global_capacity": 200,
+  "per_segment_capacity": null,
+  "population": {
+    "stage10_population": 5571,
+    "eligible_population": 5571,
+    "excluded_population": 0,
+    "selected_population": 200
+  },
+  "segment_priority_order": [
+    "higher_risk_higher_value",
+    "higher_risk_lower_value",
+    "lower_risk_higher_value",
+    "lower_risk_lower_value"
+  ],
+  "action_categories": {
+    "higher_risk_higher_value": "priority_personalised_retention_review",
+    "higher_risk_lower_value": "lower_cost_automated_engagement",
+    "lower_risk_higher_value": "loyalty_and_relationship_maintenance",
+    "lower_risk_lower_value": "standard_communication_or_no_targeted_intervention"
+  },
+  "segment_allocation": [
+    {
+      "segment": "higher_risk_higher_value",
+      "eligible_in_segment": 98,
+      "capacity_allocated": 98,
+      "capacity_scope": "global"
+    },
+    {
+      "segment": "higher_risk_lower_value",
+      "eligible_in_segment": 1018,
+      "capacity_allocated": 102,
+      "capacity_scope": "global"
+    }
+  ],
+  "notes": [
+    "decision-support framework only; not an uplift model or treatment-effect predictor",
+    "proposed action categories are business rules, not proven optimal actions",
+    "risk_score is uncalibrated; not a reliable individual churn probability",
+    "no future churn labels used for prioritisation or included in outputs"
+  ]
+}

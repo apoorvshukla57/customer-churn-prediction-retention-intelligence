@@ -1,0 +1,21 @@
+domain,metric,feature,reference_population,monitoring_population,value,status,smd,out_of_range_count,training_missing_rate,monitoring_missing_rate,finding_type
+feature_drift,psi_recency_days,recency_days,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.03035,ok,0.127732,2.0,0.0,0.0,historical_observed
+feature_drift,psi_freq_dates_90,freq_dates_90,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.00798,ok,-0.04201,0.0,0.0,0.0,historical_observed
+feature_drift,psi_freq_dates_180,freq_dates_180,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.003078,ok,0.005258,0.0,0.0,0.0,historical_observed
+feature_drift,psi_invoices_180,invoices_180,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.001853,ok,-0.015563,0.0,0.0,0.0,historical_observed
+feature_drift,psi_revenue_180,revenue_180,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.002996,ok,-0.034998,2.0,0.0,0.0,historical_observed
+feature_drift,psi_avg_invoice_value_180,avg_invoice_value_180,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.004039,ok,-0.005551,5.0,0.0,0.0,historical_observed
+feature_drift,psi_median_gap_days,median_gap_days,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.006221,ok,0.013911,51.0,0.0,0.0,historical_observed
+feature_drift,psi_tenure_days,tenure_days,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.692906,ok,1.533323,3560.0,0.0,0.0,historical_observed
+feature_drift,psi_product_breadth_180,product_breadth_180,P4 train (May-Dec 2010),P4 test (May-Aug 2011),0.004924,ok,-0.041389,0.0,0.0,0.0,historical_observed
+tenure_extrapolation,tenure_exceeds_training_max,tenure_days,P4 train,P4 test,3560.0,ok,,3560.0,0.0,0.0,historical_observed
+segment_composition,segment_share_higher_risk_higher_value,higher_risk_higher_value,P4 test (May-Aug 2011),P4 test (May-Aug 2011),0.017591,ok,,98.0,,,historical_observed
+segment_composition,segment_share_higher_risk_lower_value,higher_risk_lower_value,P4 test (May-Aug 2011),P4 test (May-Aug 2011),0.182732,ok,,1018.0,,,historical_observed
+segment_composition,segment_share_lower_risk_higher_value,lower_risk_higher_value,P4 test (May-Aug 2011),P4 test (May-Aug 2011),0.465626,ok,,2594.0,,,historical_observed
+segment_composition,segment_share_lower_risk_lower_value,lower_risk_lower_value,P4 test (May-Aug 2011),P4 test (May-Aug 2011),0.334051,ok,,1861.0,,,historical_observed
+model_behaviour,risk_score_mean,risk_score,P4 test,P4 test,0.194362,ok,,0.0,,0.0,historical_observed
+model_behaviour,risk_score_median,risk_score,P4 test,P4 test,0.16715,ok,,,,,historical_observed
+outcome_monitoring,matured_label_coverage,churn_120d,final holdout predictions,final holdout,1.0,ok,,5571.0,,,historical_observed
+outcome_monitoring,final_holdout_AP,model_performance,Stage 9 final_metrics,final holdout,0.479864,ok,,,,,historical_observed
+decision_monitoring,campaign_selected_count,customer_segment,Stage 12 shortlist,Stage 12 shortlist,200.0,ok,,0.0,,,historical_observed
+decision_monitoring,duplicate_selection_count,customer_id+snapshot_timestamp,Stage 12 shortlist,Stage 12 shortlist,0.0,ok,,,,,historical_observed

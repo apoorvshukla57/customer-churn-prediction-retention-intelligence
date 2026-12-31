@@ -1,0 +1,6 @@
+phase,name,deliverables,dependencies,responsible_role,acceptance_criteria,key_risks
+Phase 1,Data readiness and source integration,"Inventory sources, define contracts, validate schemas","Source access, data dictionary",Data engineering,Schemas validated; quality checks pass,Missing or inconsistent source data
+Phase 2,Scheduled data and feature pipeline,"Batch ingestion, feature engineering, snapshot generation",Phase 1 complete,Data engineering,Reproducible feature tables,Pipeline failures; schema drift
+Phase 3,Model scoring and decision outputs,"Load approved model, score, segment, decide",Phase 2 complete,Analytics owner,Scored outputs and decision shortlist,Model artifact missing; scoring errors
+Phase 4,CRM integration and human approval,"Controlled export, approval workflow, consent checks",Phase 3 complete,Marketing owner,Approved export ready for review,Consent or eligibility gaps
+Phase 5,Monitoring and operational handover,"Deploy Stage 14 monitoring, governance, handover",Phase 4 complete,Analytics owner,Monitoring reports and runbooks,Incomplete monitoring coverage

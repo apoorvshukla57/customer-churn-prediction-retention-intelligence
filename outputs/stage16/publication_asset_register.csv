@@ -1,0 +1,14 @@
+asset_filename,source_stage,intended_page,what_it_communicates,verification_result,readability_limitation
+figure1_churn_overview.png,Stage 13,Page 3 (Customer data foundation),P4 churn distribution pie,PASS,None
+figure2_churn_by_split.png,Stage 13,Page 5 (Reliable evaluation),Churn rate by temporal split,PASS,None
+figure3_model_performance.png,Stage 13 (derivative),Page 6 (Predictive performance),"Holdout metrics (lift scaled by 0.1, disclosed)",PASS with note,Lift bar scaled by 0.1; mixed metric types on shared axes; disclosure present
+figure4_customer_segments.png,Stage 13,Page 7 (Customer segmentation),Segment population and retrospective churn,PASS,None
+figure5_campaign_allocation.png,Stage 13,Page 9 (Decision engine),Eligible vs selected by segment,PASS,None
+figure6_retention_economics.png,Stage 13,Page 8 (Retention economics),Sensitivity lines by cost,PASS,None
+figure7_decision_framework.png,Stage 13,Page 11 (Monitoring/governance),Decision framework flow,PASS,None
+figure_tenure_extrapolation.png,Stage 14,Page 5 (Reliable evaluation),Tenure distribution train vs test,PASS,None
+figure_feature_psi.png,Stage 14,Page 10 (Monitoring),Feature drift PSI,PASS,None
+figure1_system_architecture.png,Stage 15,Page 11 (Deployment architecture),End-to-end system architecture,PASS,None
+figure2_data_decision_flow.png,Stage 15,Page 11 (Deployment architecture),Data and decision flow,PASS,None
+figure3_security_governance.png,Stage 15,Page 11 (Deployment architecture),Security/governance boundaries,PASS,None
+figure3b_model_performance_publication.png,Stage 13 (derivative),Page 6 (Predictive performance),Holdout metrics with lift on native scale,PASS,Derivative of Stage 13 Figure 3; lift not scaled; separate panels

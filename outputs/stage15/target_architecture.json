@@ -1,0 +1,17 @@
+{
+  "stage": "15",
+  "purpose": "deployment and integration architecture (design only, no live deployment)",
+  "deployment_claim": "No live deployment, production operation, or real integration exists. This is an architecture design.",
+  "layers": [
+    "business_data_sources",
+    "data_ingestion",
+    "data_preparation_feature_engineering",
+    "model_scoring",
+    "segmentation_decision_engine",
+    "crm_marketing_integration",
+    "monitoring_governance",
+    "reporting"
+  ],
+  "initial_recommendation": "Option A (lightweight scheduled batch) for initial deployment; migrate to Option B as data sources grow.",
+  "batch_rationale": "The 120-day churn definition (S, S+120 days] requires a 120-day observation window; batch scoring on monthly snapshots is sufficient. Real-time streaming is unnecessary."
+}

@@ -1,0 +1,7 @@
+monitoring_domain,where_it_operates,what_is_monitored,cadence,responsible_owner
+data_quality,Data ingestion / feature engineering,"Missing fields, duplicates, volume, schema",Monthly / per snapshot,Data engineering
+feature_drift,Feature engineering / model scoring,"PSI, SMD, missingness, out-of-range",Monthly,Analytics owner
+model_behaviour,Model scoring / segmentation,"Score distribution, concentration, higher-risk share",Monthly,Analytics owner
+outcome_performance,Outcome monitoring,"AP, ROC-AUC, top-20% on matured 120-day cohorts",Per matured cohort,Analytics owner
+segment_decision,Segmentation / decision engine,"Segment counts, allocation, capacity utilisation",Per campaign cycle,Marketing owner
+governance,All components,"Ownership, escalation, audit retention, change control",Per review cycle,Business decision-maker

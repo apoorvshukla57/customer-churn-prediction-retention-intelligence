@@ -1,0 +1,197 @@
+{
+  "average_precision": 0.47986400011275165,
+  "roc_auc": 0.7663777173423626,
+  "brier": 0.15276977069503092,
+  "log_loss": 0.46354338570501336,
+  "precision_at_0.5": 0.6535947712418301,
+  "recall_at_0.5": 0.07692307692307693,
+  "f1_at_0.5": 0.13764624913971094,
+  "specificity_at_0.5": 0.9875907281667057,
+  "predicted_positive_rate_at_0.5": 0.027463651050080775,
+  "confusion_at_0.5": {
+    "tp": 100,
+    "fp": 53,
+    "tn": 4218,
+    "fn": 1200
+  },
+  "top20_overall": {
+    "eligible_customers": 5571,
+    "prioritised_customers": 1116,
+    "actual_churners": 1300,
+    "true_positives": 551,
+    "precision": 0.49372759856630827,
+    "recall": 0.4238461538461539,
+    "lift": 2.115812655086849
+  },
+  "top20_per_snapshot": [
+    {
+      "snapshot": "2011-05-01",
+      "eligible_customers": 1483,
+      "prioritised_customers": 297,
+      "actual_churners": 435,
+      "true_positives": 174,
+      "precision": 0.5858585858585859,
+      "recall": 0.4,
+      "lift": 1.9973063973063974
+    },
+    {
+      "snapshot": "2011-06-01",
+      "eligible_customers": 1299,
+      "prioritised_customers": 260,
+      "actual_churners": 299,
+      "true_positives": 124,
+      "precision": 0.47692307692307695,
+      "recall": 0.41471571906354515,
+      "lift": 2.0719835348597893
+    },
+    {
+      "snapshot": "2011-07-01",
+      "eligible_customers": 1377,
+      "prioritised_customers": 276,
+      "actual_churners": 294,
+      "true_positives": 127,
+      "precision": 0.4601449275362319,
+      "recall": 0.43197278911564624,
+      "lift": 2.1551685891748003
+    },
+    {
+      "snapshot": "2011-08-01",
+      "eligible_customers": 1412,
+      "prioritised_customers": 283,
+      "actual_churners": 272,
+      "true_positives": 126,
+      "precision": 0.4452296819787986,
+      "recall": 0.4632352941176471,
+      "lift": 2.3112658490958222
+    }
+  ],
+  "n_test": 5571,
+  "n_test_customers": 1947,
+  "test_churn_rate": 0.23335128343205888,
+  "train_n": 11999,
+  "train_customers": 2515,
+  "train_churn_rate": 0.2648554046170514,
+  "embargo_n": 7067,
+  "segments": {
+    "returning_p4": {
+      "segment": "returning_p4",
+      "n": 4800,
+      "customers": 1612,
+      "churn_rate": 0.21541666666666667,
+      "average_precision": 0.47005469314361387,
+      "roc_auc": 0.7725906538292839,
+      "brier": 0.14503579644360062,
+      "log_loss": 0.4444159253363018,
+      "precision_at_0.5": 0.65625,
+      "recall_at_0.5": 0.0609284332688588,
+      "top20_precision": 0.45322245322245325,
+      "top20_recall": 0.42166344294003866,
+      "top20_lift": 2.103934018827636
+    },
+    "new_to_p4": {
+      "segment": "new_to_p4",
+      "n": 771,
+      "customers": 335,
+      "churn_rate": 0.3450064850843061,
+      "average_precision": 0.5327099137035212,
+      "roc_auc": 0.7030819623315715,
+      "brier": 0.20091902673506382,
+      "log_loss": 0.5826248510355133,
+      "precision_at_0.5": 0.6491228070175439,
+      "recall_at_0.5": 0.13909774436090225,
+      "top20_precision": 0.5705128205128205,
+      "top20_recall": 0.33458646616541354,
+      "top20_lift": 1.6536292654713707
+    },
+    "new_to_p4_definition": "No prior P4-eligible observation in any earlier snapshot; not necessarily a genuinely new customer."
+  },
+  "bootstrap": {
+    "method": "customer-cluster bootstrap with replacement; 1000 iterations",
+    "n_iterations_completed": 1000,
+    "average_precision_mean": 0.4804905833741604,
+    "average_precision_ci_2.5": 0.44233251804929624,
+    "average_precision_ci_97.5": 0.5201354277298104
+  },
+  "calibration_deciles": [
+    {
+      "decile": 1,
+      "n": 558,
+      "mean_predicted_probability": 0.01625324741507311,
+      "observed_churn_rate": 0.008960573476702509,
+      "calibration_gap": 0.007292673938370601
+    },
+    {
+      "decile": 2,
+      "n": 557,
+      "mean_predicted_probability": 0.05123996351386906,
+      "observed_churn_rate": 0.059245960502693,
+      "calibration_gap": -0.00800599698882394
+    },
+    {
+      "decile": 3,
+      "n": 557,
+      "mean_predicted_probability": 0.0820529182125388,
+      "observed_churn_rate": 0.08617594254937164,
+      "calibration_gap": -0.004123024336832842
+    },
+    {
+      "decile": 4,
+      "n": 557,
+      "mean_predicted_probability": 0.1128407930899994,
+      "observed_churn_rate": 0.13824057450628366,
+      "calibration_gap": -0.025399781416284253
+    },
+    {
+      "decile": 5,
+      "n": 557,
+      "mean_predicted_probability": 0.14836551269865592,
+      "observed_churn_rate": 0.18491921005385997,
+      "calibration_gap": -0.03655369735520406
+    },
+    {
+      "decile": 6,
+      "n": 557,
+      "mean_predicted_probability": 0.18611272817240757,
+      "observed_churn_rate": 0.21723518850987433,
+      "calibration_gap": -0.031122460337466767
+    },
+    {
+      "decile": 7,
+      "n": 557,
+      "mean_predicted_probability": 0.22724026504113362,
+      "observed_churn_rate": 0.2926391382405745,
+      "calibration_gap": -0.0653988731994409
+    },
+    {
+      "decile": 8,
+      "n": 557,
+      "mean_predicted_probability": 0.28367613226476923,
+      "observed_churn_rate": 0.35368043087971274,
+      "calibration_gap": -0.0700042986149435
+    },
+    {
+      "decile": 9,
+      "n": 557,
+      "mean_predicted_probability": 0.3621997424776335,
+      "observed_churn_rate": 0.43087971274685816,
+      "calibration_gap": -0.06867997026922468
+    },
+    {
+      "decile": 10,
+      "n": 557,
+      "mean_predicted_probability": 0.47395698039927203,
+      "observed_churn_rate": 0.5619389587073609,
+      "calibration_gap": -0.08798197830808885
+    }
+  ],
+  "drift": {
+    "train_median_tenure_days": 178.0,
+    "test_median_tenure_days": 458.0,
+    "train_max_tenure_days": 365,
+    "test_rows_above_train_max_tenure": 3560,
+    "train_churn_rate": 0.2648554046170514,
+    "test_churn_rate": 0.23335128343205888,
+    "train_dormant_share": null,
+    "test_rows": 5571
+  }
+}

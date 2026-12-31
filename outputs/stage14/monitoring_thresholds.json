@@ -1,0 +1,153 @@
+{
+  "framework": "Stage 14 monitoring and model governance",
+  "status_note": "All thresholds are proposed governance settings requiring business approval. None are validated.",
+  "thresholds": [
+    {
+      "metric": "psi_feature",
+      "reference": "P4 train (May-Dec 2010)",
+      "warning": 0.1,
+      "critical": 0.25,
+      "direction": "higher_is_worse",
+      "window": "monthly",
+      "min_sample": 1000,
+      "status": "proposed",
+      "action": "Investigate feature distribution shift; review data pipeline and population eligibility"
+    },
+    {
+      "metric": "standardised_mean_difference",
+      "reference": "P4 train",
+      "warning": 0.2,
+      "critical": 0.5,
+      "direction": "absolute_higher_is_worse",
+      "window": "monthly",
+      "min_sample": 1000,
+      "status": "proposed",
+      "action": "Review mean shift; assess impact on model ranking"
+    },
+    {
+      "metric": "tenure_exceeds_training_max_count",
+      "reference": "Training max 365 days",
+      "warning": 1,
+      "critical": 100,
+      "direction": "higher_is_worse",
+      "window": "per snapshot",
+      "min_sample": 1,
+      "status": "historically_observed",
+      "action": "Review extrapolation policy; document as known limitation; do not auto-retrain"
+    },
+    {
+      "metric": "matured_label_coverage",
+      "reference": "120-day window",
+      "warning": 0.8,
+      "critical": 0.6,
+      "direction": "lower_is_worse",
+      "window": "per cohort",
+      "min_sample": 100,
+      "status": "proposed",
+      "action": "Delay performance evaluation until cohort matures"
+    },
+    {
+      "metric": "average_precision",
+      "reference": "Final holdout AP 0.479864",
+      "warning": 0.4,
+      "critical": 0.3,
+      "direction": "lower_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Investigate ranking deterioration; review data and population changes before model action"
+    },
+    {
+      "metric": "roc_auc",
+      "reference": "Final holdout 0.766378",
+      "warning": 0.7,
+      "critical": 0.6,
+      "direction": "lower_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Review discrimination; consider retraining review if sustained"
+    },
+    {
+      "metric": "top20_precision",
+      "reference": "Final holdout 0.493728",
+      "warning": 0.4,
+      "critical": 0.3,
+      "direction": "lower_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Review prioritisation quality"
+    },
+    {
+      "metric": "top20_recall",
+      "reference": "Final holdout 0.423846",
+      "warning": 0.35,
+      "critical": 0.25,
+      "direction": "lower_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Review capture rate"
+    },
+    {
+      "metric": "top20_lift",
+      "reference": "Final holdout 2.115813",
+      "warning": 1.5,
+      "critical": 1.2,
+      "direction": "lower_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Review prioritisation lift"
+    },
+    {
+      "metric": "brier_score",
+      "reference": "Final holdout 0.152770",
+      "warning": 0.2,
+      "critical": 0.25,
+      "direction": "higher_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Diagnostic only; scores are uncalibrated; investigate probability quality"
+    },
+    {
+      "metric": "log_loss",
+      "reference": "Final holdout 0.463543",
+      "warning": 0.55,
+      "critical": 0.65,
+      "direction": "higher_is_worse",
+      "window": "per matured cohort",
+      "min_sample": 200,
+      "status": "historically_observed",
+      "action": "Diagnostic only; scores are uncalibrated"
+    },
+    {
+      "metric": "duplicate_selection_count",
+      "reference": "0",
+      "warning": 0,
+      "critical": 0,
+      "direction": "higher_is_worse",
+      "window": "per campaign",
+      "min_sample": 1,
+      "status": "proposed",
+      "action": "Block campaign; reconcile selection"
+    },
+    {
+      "metric": "capacity_utilisation",
+      "reference": "200 (example)",
+      "warning": 0.9,
+      "critical": 1.0,
+      "direction": "higher_is_worse",
+      "window": "per campaign",
+      "min_sample": 1,
+      "status": "proposed",
+      "action": "Review capacity policy; 200 is a reference not a universal requirement"
+    }
+  ],
+  "requires_business_approval": [
+    "All proposed thresholds require business approval before operational use.",
+    "No threshold is labelled validated unless supported by evidence in this repository."
+  ]
+}

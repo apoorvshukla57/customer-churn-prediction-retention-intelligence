@@ -1,0 +1,12 @@
+failure,component,description,severity,responsible_role,detection,safe_fallback,stop_downstream
+missing_source_data,Data ingestion,No source files or empty extracts,High,Data engineering,Halt pipeline; alert,Do not proceed with partial data,Yes
+schema_change,Data ingestion,Unexpected columns or types,High,Data engineering,Halt; schema validation failure,Quarantine and investigate,Yes
+duplicate_transactions,Data preparation,Duplicate transaction keys,Medium,Data engineering,Deduplicate per rules; log,Proceed with deduplicated data,No
+invalid_customer_id,Data preparation,Null or invalid IDs,High,Data engineering,Exclude invalid; alert,Proceed with valid subset,No
+feature_generation_failure,Feature engineering,Feature computation error,High,Analytics owner,Halt scoring,Use last valid features if approved,Yes
+missing_model_artifact,Model scoring,Model file not found,Critical,Analytics owner,Halt scoring,No scoring; escalate,Yes
+scoring_failure,Model scoring,Scoring error or invalid output,Critical,Analytics owner,Halt; alert,No downstream processing,Yes
+invalid_risk_score,Model scoring,NaN/Inf/out-of-range score,High,Analytics owner,Exclude invalid; alert,Proceed with valid scores,No
+decision_reconciliation_failure,Decision engine,Selected count != capacity,High,Analytics owner,Halt export,Re-run reconciliation,Yes
+crm_export_failure,CRM integration,Export or transfer failure,Medium,Data engineering,Retry; alert,Hold export; do not duplicate,No
+incomplete_monitoring,Monitoring,Missing monitoring records,Medium,Analytics owner,Alert; log gap,Proceed with available data,No

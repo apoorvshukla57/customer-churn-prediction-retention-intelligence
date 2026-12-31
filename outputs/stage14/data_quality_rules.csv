@@ -1,0 +1,11 @@
+rule_id,domain,check,metric,cadence,warning_level,warning_threshold,critical_level,critical_threshold,purpose,responsible_role,threshold_status
+required_field_missingness,Data quality,Missing required fields,missing_count,per snapshot,warning,0.0,critical,0.0,Any missing required field is a data-quality defect,data_engineering,proposed
+duplicate_customer_snapshot_key,Data quality,Duplicate customer-snapshot keys,duplicate_count,per snapshot,warning,0.0,critical,0.0,Duplicate keys break one-to-one joins and label alignment,data_engineering,proposed
+invalid_customer_id,Data quality,Invalid customer identifiers,invalid_count,per snapshot,warning,0.0,critical,0.0,Invalid IDs prevent reconciliation and audit,data_engineering,proposed
+invalid_feature_value,Data quality,Invalid or unexpected feature values,invalid_count,per snapshot,warning,1.0,critical,5.0,Out-of-domain feature values distort drift and scoring,analytics_model_owner,proposed
+negative_revenue,Data quality,Negative or impossible revenue values,negative_count,per snapshot,warning,0.0,critical,0.0,Revenue should not be negative in merchandise lines,data_engineering,proposed
+invalid_recency_tenure,Data quality,Invalid recency and tenure values,invalid_count,per snapshot,warning,0.0,critical,0.0,Negative or impossible recency/tenure,data_engineering,proposed
+unexpected_categorical,Data quality,Unexpected categorical values,unexpected_count,per snapshot,warning,0.0,critical,0.0,New categories break encoding and segmentation,analytics_model_owner,proposed
+structural_missingness_change,Data quality,Missingness changes in structurally nullable features,missingness_rate_change,per snapshot,warning,0.05,critical,0.15,median_gap_days is structurally nullable; change may indicate data issue,analytics_model_owner,proposed
+population_volume_change,Data quality,Unexpected population volume changes,volume_change_pct,per snapshot,warning,0.2,critical,0.4,Large volume changes may indicate pipeline or eligibility changes,data_engineering,proposed
+input_schema_change,Data quality,Input schema changes,schema_diff_count,per snapshot,warning,0.0,critical,0.0,Schema changes break reproducibility,data_engineering,proposed

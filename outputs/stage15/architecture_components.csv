@@ -1,0 +1,15 @@
+component_id,layer,requirement,description,source,destination
+ecommerce_platform,Business data source,Mandatory,"Transaction records, order lines",E-commerce platform,Data ingestion
+customer_db,Business data source,Mandatory,"Customer identity, account records",Customer/order DB,Data ingestion
+product_catalogue,Business data source,Mandatory,"Product metadata, categories",Product catalogue,Data ingestion
+crm_marketing,Business data source,Optional,"Marketing attributes, consent flags",CRM/marketing platform,CRM integration
+product_analytics,Business data source,Optional,Engagement events,Analytics platform,Data ingestion
+batch_ingestion,Data ingestion,Mandatory,"Scheduled extraction, incremental load, schema validation",Data ingestion,Data preparation
+data_quality_checks,Data ingestion,Mandatory,"Missing fields, duplicates, volume, schema",Data ingestion,Data preparation
+feature_engineering,Data preparation,Mandatory,"9 approved features, snapshot generation, structural missingness",Data preparation,Model scoring
+model_scoring,Model scoring,Mandatory,"Approved Stage 9 logistic regression, risk scores",Model scoring,Segmentation
+segmentation,Segmentation,Mandatory,Stage 10 risk/value segments (4 canonical),Segmentation,Decision engine
+decision_engine,Decision engine,Mandatory,"Stage 12 priority, capacity, action categories",Decision engine,CRM integration
+crm_export,CRM integration,Mandatory,Controlled CSV/secure API export,CRM integration,Business review
+monitoring,Monitoring,Mandatory,Stage 14 six-domain monitoring,Monitoring,Governance
+reporting,Reporting,Mandatory,Stage 13 executive reporting assets,Reporting,Business review

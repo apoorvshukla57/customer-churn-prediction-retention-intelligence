@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-30T11:03:01.687001+00:00",
+  "selected_candidate": "logistic_regression",
+  "training_snapshots": [
+    "2010-05-01",
+    "2010-06-01",
+    "2010-07-01",
+    "2010-08-01",
+    "2010-09-01",
+    "2010-10-01",
+    "2010-11-01",
+    "2010-12-01"
+  ],
+  "test_snapshots": [
+    "2011-05-01",
+    "2011-06-01",
+    "2011-07-01",
+    "2011-08-01"
+  ],
+  "embargo_excluded": [
+    "2011-01-01",
+    "2011-02-01",
+    "2011-03-01",
+    "2011-04-01"
+  ],
+  "model_parameters": {
+    "penalty": "l2",
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 2000,
+    "class_weight": null,
+    "random_state": 42,
+    "standard_scaler": "fitted on final training data only"
+  },
+  "random_seed": 42,
+  "package_versions": {
+    "python": "3.14.7",
+    "scikit_learn": "1.9.1",
+    "pandas": "3.0.5",
+    "numpy": "2.3.4",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "hashes": {
+    "customer_snapshot_features.csv": "622e41c04f4c257aad42422eddb2466b996d12e0c92fb86b7c3c5ac800ef83cb",
+    "churn_labels_120d.csv": "9ed0e5a878de1c1c7dca3af735014379955a47317c2e15a03245c447e2c40f31",
+    "logistic_regression_final.joblib": "74fe4353c87da198ad182e8fa225b7b7ce680937487728cbef2a3e31282a3a10",
+    "final_test_predictions.csv": "3c4ae467589a0fb1e1c6b6e97131ff9f05f38596757ace9e3e3232ffd170154c",
+    "final_metrics.json": "41d5fed528bd8a5f25856610f4d3a2f6e9a050ac4d19b9a77177a79280943332"
+  },
+  "single_use_holdout_executed": true
+}

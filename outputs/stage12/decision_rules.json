@@ -1,0 +1,46 @@
+{
+  "segment_priority_order": [
+    "higher_risk_higher_value",
+    "higher_risk_lower_value",
+    "lower_risk_higher_value",
+    "lower_risk_lower_value"
+  ],
+  "segment_priority_map": {
+    "higher_risk_higher_value": 1,
+    "higher_risk_lower_value": 2,
+    "lower_risk_higher_value": 3,
+    "lower_risk_lower_value": 4
+  },
+  "action_categories": {
+    "higher_risk_higher_value": "priority_personalised_retention_review",
+    "higher_risk_lower_value": "lower_cost_automated_engagement",
+    "lower_risk_higher_value": "loyalty_and_relationship_maintenance",
+    "lower_risk_lower_value": "standard_communication_or_no_targeted_intervention"
+  },
+  "exclusion_reason_codes": [
+    "invalid_risk_classification",
+    "invalid_historical_value_classification",
+    "invalid_customer_segment",
+    "missing_required_field",
+    "not_in_stage10_population"
+  ],
+  "eligibility_rules": [
+    "customer belongs to approved Stage 10 final-test population",
+    "valid risk classification",
+    "valid historical value classification",
+    "valid customer segment",
+    "all required fields present"
+  ],
+  "within_segment_sort": [
+    "risk_score descending",
+    "customer_id ascending"
+  ],
+  "capacity_scope": "global",
+  "global_capacity": 200,
+  "per_segment_capacity": null,
+  "notes": [
+    "proposed action categories are business rules, not proven optimal actions",
+    "risk_score is an uncalibrated ranking score, not a reliable individual churn probability",
+    "no future churn labels are used for prioritisation or included in outputs"
+  ]
+}

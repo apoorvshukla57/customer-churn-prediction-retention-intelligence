@@ -1,0 +1,11 @@
+rule_id,domain,check,metric,cadence,warning_level,warning_threshold,critical_level,critical_threshold,purpose,responsible_role,threshold_status
+matured_label_coverage,Outcome monitoring,Matured-label coverage,coverage_rate,monthly,warning,0.8,critical,0.6,Share of monitoring cohort with matured 120-day labels,analytics_model_owner,proposed
+churn_rate_shift,Outcome monitoring,Churn rate by monitoring cohort,rate_change,monthly,warning,0.05,critical,0.1,Cohort churn rate vs reference,analytics_model_owner,proposed
+average_precision,Outcome monitoring,Average Precision on matured cohort,ap,per matured cohort,warning,0.4,critical,0.3,Ranking quality on matured labels,analytics_model_owner,historically_observed
+roc_auc,Outcome monitoring,ROC-AUC on matured cohort,roc_auc,per matured cohort,warning,0.7,critical,0.6,Discrimination on matured labels,analytics_model_owner,historically_observed
+top20_precision,Outcome monitoring,Top-20% precision on matured cohort,precision,per matured cohort,warning,0.4,critical,0.3,Top-20% precision (per-snapshot ceiling rule),analytics_model_owner,historically_observed
+top20_recall,Outcome monitoring,Top-20% recall on matured cohort,recall,per matured cohort,warning,0.35,critical,0.25,Top-20% recall,analytics_model_owner,historically_observed
+top20_lift,Outcome monitoring,Top-20% lift on matured cohort,lift,per matured cohort,warning,1.5,critical,1.2,Top-20% lift,analytics_model_owner,historically_observed
+brier_score,Outcome monitoring,"Brier score (diagnostic, uncalibrated)",brier,per matured cohort,warning,0.2,critical,0.25,Probability-quality diagnostic only; scores are uncalibrated,analytics_model_owner,historically_observed
+log_loss,Outcome monitoring,"Log loss (diagnostic, uncalibrated)",log_loss,per matured cohort,warning,0.55,critical,0.65,Probability-quality diagnostic only; scores are uncalibrated,analytics_model_owner,historically_observed
+min_sample_size,Outcome monitoring,Minimum matured cohort size,n,per matured cohort,warning,200.0,critical,100.0,"Below this, metrics are not interpretable",analytics_model_owner,proposed

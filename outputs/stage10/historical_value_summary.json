@@ -1,0 +1,11 @@
+{
+  "threshold_source": "median reconstructed 180-day historical merchandise revenue among approved P4 training observations (May-December 2010)",
+  "training_population": 11999,
+  "training_customers": 2515,
+  "median_threshold": 996.98,
+  "higher_value_observations_training": 6000,
+  "lower_value_observations_training": 5999,
+  "equality_rule": "revenue equal to threshold is assigned to higher_value",
+  "currency": "GBP (raw invoice Price * Quantity, merchandise only)",
+  "revenue_definition": "sum of qualifying merchandise line revenue in [S-180 days, S)"
+}

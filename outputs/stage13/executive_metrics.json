@@ -1,0 +1,319 @@
+{
+  "executive_metrics": [
+    {
+      "metric": "Total observations",
+      "value": 63932,
+      "unit": "observations",
+      "population": "All population",
+      "time_period": "All snapshots",
+      "source_artifact": "Stage 5 features + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Unique customers",
+      "value": 5117,
+      "unit": "customers",
+      "population": "All population",
+      "time_period": "All snapshots",
+      "source_artifact": "Stage 5 features + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 observations",
+      "value": 24637,
+      "unit": "observations",
+      "population": "P4 primary cohort",
+      "time_period": "May 2010\u2013Aug 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 churn rate",
+      "value": 0.287,
+      "unit": "rate",
+      "population": "P4 primary cohort",
+      "time_period": "May 2010\u2013Aug 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 churn rate \u2014 train",
+      "value": 0.2649,
+      "unit": "rate",
+      "population": "P4 train",
+      "time_period": "May\u2013Dec 2010",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 observations \u2014 train",
+      "value": 11999,
+      "unit": "observations",
+      "population": "P4 train",
+      "time_period": "May\u2013Dec 2010",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 churn rate \u2014 purged",
+      "value": 0.3669,
+      "unit": "rate",
+      "population": "P4 purged",
+      "time_period": "Jan\u2013Apr 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 observations \u2014 purged",
+      "value": 7067,
+      "unit": "observations",
+      "population": "P4 purged",
+      "time_period": "Jan\u2013Apr 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 churn rate \u2014 test",
+      "value": 0.2334,
+      "unit": "rate",
+      "population": "P4 test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "P4 observations \u2014 test",
+      "value": 5571,
+      "unit": "observations",
+      "population": "P4 test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 5 + Stage 6",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Final holdout AP",
+      "value": 0.479864,
+      "unit": "score",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 9 final_metrics.json",
+      "metric_type": "predicted"
+    },
+    {
+      "metric": "Final holdout ROC-AUC",
+      "value": 0.766378,
+      "unit": "score",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 9 final_metrics.json",
+      "metric_type": "predicted"
+    },
+    {
+      "metric": "Final holdout top-20% precision",
+      "value": 0.493728,
+      "unit": "rate",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 9 final_metrics.json",
+      "metric_type": "predicted"
+    },
+    {
+      "metric": "Final holdout top-20% recall",
+      "value": 0.423846,
+      "unit": "rate",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 9 final_metrics.json",
+      "metric_type": "predicted"
+    },
+    {
+      "metric": "Final holdout top-20% lift",
+      "value": 2.1158,
+      "unit": "lift multiple",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 9 final_metrics.json",
+      "metric_type": "predicted"
+    },
+    {
+      "metric": "Historical value threshold",
+      "value": 996.98,
+      "unit": "GBP",
+      "population": "P4 training",
+      "time_period": "May\u2013Dec 2010",
+      "source_artifact": "Stage 10 historical_value_summary.json",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Value threshold derivation",
+      "value": "sum of qualifying merchandise line revenue in [S-180 days, S)",
+      "unit": "definition",
+      "population": "P4 training",
+      "time_period": "May\u2013Dec 2010",
+      "source_artifact": "Stage 10 historical_value_summary.json",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment \u2014 higher_risk_higher_value",
+      "value": 98,
+      "unit": "observations",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment share \u2014 higher_risk_higher_value",
+      "value": 0.0176,
+      "unit": "share",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment \u2014 higher_risk_lower_value",
+      "value": 1018,
+      "unit": "observations",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment share \u2014 higher_risk_lower_value",
+      "value": 0.1827,
+      "unit": "share",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment \u2014 lower_risk_higher_value",
+      "value": 2594,
+      "unit": "observations",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment share \u2014 lower_risk_higher_value",
+      "value": 0.4656,
+      "unit": "share",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment \u2014 lower_risk_lower_value",
+      "value": 1861,
+      "unit": "observations",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Segment share \u2014 lower_risk_lower_value",
+      "value": 0.3341,
+      "unit": "share",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 segment_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Retrospective churn \u2014 higher_risk_higher_value",
+      "value": 0.5102,
+      "unit": "rate",
+      "population": "P4 final test \u2014 higher_risk_higher_value",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Retrospective churn \u2014 higher_risk_lower_value",
+      "value": 0.4921,
+      "unit": "rate",
+      "population": "P4 final test \u2014 higher_risk_lower_value",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Retrospective churn \u2014 lower_risk_higher_value",
+      "value": 0.1091,
+      "unit": "rate",
+      "population": "P4 final test \u2014 lower_risk_higher_value",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Retrospective churn \u2014 lower_risk_lower_value",
+      "value": 0.2504,
+      "unit": "rate",
+      "population": "P4 final test \u2014 lower_risk_lower_value",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 10 + Stage 6 labels",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Global campaign capacity",
+      "value": 200,
+      "unit": "contacts",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 12 decision_summary.csv",
+      "metric_type": "assumed"
+    },
+    {
+      "metric": "Customers selected",
+      "value": 200,
+      "unit": "customers",
+      "population": "P4 final test",
+      "time_period": "May\u2013Aug 2011",
+      "source_artifact": "Stage 12 decision_summary.csv",
+      "metric_type": "observed"
+    },
+    {
+      "metric": "Scenario \u2014 conservative net value",
+      "value": -13000.0,
+      "unit": "GBP",
+      "population": "1,000 contacts",
+      "time_period": "Illustrative",
+      "source_artifact": "Stage 11 scenario_summary.csv",
+      "metric_type": "assumed"
+    },
+    {
+      "metric": "Scenario \u2014 base net value",
+      "value": 5000.0,
+      "unit": "GBP",
+      "population": "1,000 contacts",
+      "time_period": "Illustrative",
+      "source_artifact": "Stage 11 scenario_summary.csv",
+      "metric_type": "assumed"
+    },
+    {
+      "metric": "Scenario \u2014 optimistic net value",
+      "value": 15000.0,
+      "unit": "GBP",
+      "population": "1,000 contacts",
+      "time_period": "Illustrative",
+      "source_artifact": "Stage 11 scenario_summary.csv",
+      "metric_type": "assumed"
+    },
+    {
+      "metric": "Break-even retention improvement",
+      "value": 0.15,
+      "unit": "rate",
+      "population": "Illustrative",
+      "time_period": "Illustrative",
+      "source_artifact": "Stage 11 scenario_summary.csv",
+      "metric_type": "assumed"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+role,responsibilities,monitoring_review,escalation
+data_engineering,"Pipeline, ingestion, schema, quality, storage, backup",Data quality alerts,Fix pipeline; escalate schema changes
+analytics_model_owner,"Model scoring, features, segmentation, monitoring",Drift and performance alerts,Model review; retraining proposal
+marketing_retention_owner,"Campaign allocation, CRM export, action categories",Allocation anomalies,Campaign approval; consent checks
+business_decision_maker,"Threshold approval, retraining authorisation, rollback",Critical alerts,Approve/reject changes
+data_governance_privacy,"Consent, retention, audit, access control",Privacy/compliance alerts,Block unapproved contact

@@ -1,0 +1,6 @@
+customer_segment,segment_label,eligible_observations,selected_contacts,selection_rate,capacity_scope,total_capacity
+higher_risk_higher_value,Higher Risk Higher Value,98,98,1.0,global,200
+higher_risk_lower_value,Higher Risk Lower Value,1018,102,0.100196,global,200
+lower_risk_higher_value,Lower Risk Higher Value,2594,0,0.0,global,200
+lower_risk_lower_value,Lower Risk Lower Value,1861,0,0.0,global,200
+TOTAL,Total,5571,200,0.0359,global,200
