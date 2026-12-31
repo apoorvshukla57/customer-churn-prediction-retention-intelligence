@@ -1,153 +1,317 @@
 # Customer Retention Intelligence
 
-**Read the Executive Edition:** [Customer Retention Intelligence — Executive Report](docs/Customer_Retention_Intelligence_Executive_Edition.pdf)
+**Understand which customers may stop buying — and where to focus retention efforts.**
 
-An end-to-end customer retention intelligence solution for e-commerce and retail businesses. This independent portfolio case study demonstrates how historical transaction data can be converted into prioritised retention decisions, retention economics simulations, monitoring frameworks, and deployment architecture designs.
+[Read the Executive Report](docs/Customer_Retention_Intelligence_Executive_Edition.pdf)
 
-## Business problem
+Customer loss can affect revenue and make business growth harder. But businesses don't always know which customers need attention first.
 
-Customer loss is expensive. Acquiring replacement customers costs more than retaining existing ones, yet most retention efforts are spread evenly or driven by intuition. Businesses need better ways to prioritise retention attention, test retention assumptions, and govern model-based decisions responsibly.
+This project explores how businesses can use past purchase data to identify customers who may stop buying, understand customer value, and make better decisions about retention.
+
+It brings together customer analysis, churn prediction, customer groups, retention planning, and a practical implementation plan.
+
+This is an independent portfolio case study using historical retail data.
+
+## The business problem
+
+Businesses often have thousands of customers, but limited time and budget to reach them.
+
+The important questions are:
+
+- Which customers may stop buying?
+- Which customers should the business review first?
+- How can customer groups help guide retention decisions?
+- When does a retention campaign make financial sense?
+- How can these decisions be monitored over time?
+
+This project explores these questions using historical transaction data.
 
 ## What this project does
 
-This project builds a complete customer retention intelligence pipeline:
+The project follows a simple process:
 
-1. **Data foundation** — Customer-snapshot feature engineering from historical merchandise transactions.
-2. **Churn prediction** — A logistic regression model trained on temporal data with leakage prevention.
-3. **Customer segmentation** — Four risk/value segments combining model risk with historical revenue.
-4. **Retention economics** — A simulator for testing retention investment assumptions and break-even points.
-5. **Decision engine** — Capacity-constrained prioritisation producing a reviewable customer shortlist.
-6. **Monitoring and governance** — Six monitoring domains with proposed thresholds and role ownership.
-7. **Deployment architecture** — Proposed integration design with security, failure handling, and a five-phase roadmap.
-8. **Publication content** — Executive narrative, evidence register, and visual assets for final reporting.
+1. **Understand customers** — Study purchase history and buying behaviour.
+2. **Identify possible churn** — Find customers who may stop purchasing.
+3. **Group customers** — Combine churn risk with past spending.
+4. **Plan retention efforts** — Build a way to prioritise customers when contact capacity is limited.
+5. **Test business assumptions** — Explore the costs and potential returns of retention activity.
+6. **Plan ongoing checks** — Define how data, model results, and decisions could be monitored.
+7. **Plan implementation** — Recommend a practical way to introduce the process into a business.
 
-## Customer data foundation
+## The data
 
-- **63,932** customer-snapshot observations across **5,117** unique customers
-- **16** monthly snapshots (May 2010 – August 2011)
-- **24,637** P4-eligible observations (primary cohort)
-- Operational churn definition: no qualifying merchandise purchase during (S, S + 120 days]
-- Nine approved behavioural features engineered from 180-day historical windows
-- Strict temporal boundaries: features use only transactions strictly before the snapshot
+The project uses the UCI Online Retail II dataset, which contains historical retail transactions.
 
-## Churn definition and prediction approach
+The analysis includes:
 
-Churn is defined operationally: a customer is labelled as churned if they make no qualifying merchandise purchase within 120 days after the snapshot date. This is an operational definition based on purchase inactivity, not a permanent customer status. Sensitivity analysis across 120-day, 150-day, and 180-day windows shows the 120-day horizon provides a stable operational signal while remaining actionable for retention planning.
+| Data measure | Result |
+|---|---:|
+| Customer-month observations | 63,932 |
+| Unique customers | 5,117 |
+| Monthly snapshots | 16 |
+| Main analysis group | 24,637 observations |
+| Behaviour features | 9 |
 
-The model is a logistic regression trained on the P4 training population (May–December 2010). It produces **ranking scores**, not calibrated individual churn probabilities. Scores are used for prioritisation, not for precise probability estimation. The model's coefficients indicate directional associations between features and churn likelihood, but multicollinearity among features (particularly revenue-related variables) limits individual coefficient interpretation.
+The main analysis group, called P4 in the project files, includes customers with at least two distinct qualifying purchase dates in the 180 days before a monthly snapshot. This eligibility rule means the main group is smaller than the full dataset.
 
-## Temporal validation and leakage prevention
+The analysis uses valid merchandise purchases. Returns, non-merchandise transactions, and records without a customer ID are excluded.
 
-- **Train:** May – December 2010 (11,999 observations)
-- **Purged/embargo:** January – April 2011 (7,067 observations)
-- **Final test:** May – August 2011 (5,571 observations)
+The original transaction data is not included in this public repository.
 
-Customer-level grouping was used in cross-validation to prevent repeated-customer leakage. The final holdout was evaluated once, without threshold tuning. A purged gap prevents temporal leakage between train and test.
+See [`data/README.md`](data/README.md) for instructions to obtain the dataset.
 
-Validation-baseline comparison: the final model achieved Average Precision of 0.4783 on held-out validation folds, versus 0.2901 for a majority-class baseline, 0.3942 for recency-only, 0.4095 for frequency-only, and 0.4210 for combined recency-frequency. This demonstrates substantial ranking value above simple heuristics. These are validation-fold averages, not test-set results.
+## How churn is defined
 
-## Final model results
+For this project, a customer is marked as churned when they make no qualifying merchandise purchase during the 120 days after a monthly snapshot date.
 
-| Metric | Value |
-|---|---|
-| Average Precision | 0.479864 |
-| ROC-AUC | 0.766378 |
-| Top-20% precision | 0.493728 |
-| Top-20% recall | 0.423846 |
-| Top-20% lift | 2.115813 |
-| Brier score | 0.152770 |
-| Log loss | 0.463543 |
+This is a working definition for the analysis. It does not mean the customer will never return.
 
-AP confidence interval (customer-clustered bootstrap): 0.442333 – 0.520135.
+The project also checks 150-day and 180-day definitions to understand how the results change with a longer period.
 
-Top-20% selection uses ceiling-based selection within each snapshot month, ranked by score with deterministic customer-ID tie-breaking.
+| Churn window | Monthly snapshots |
+|---|---:|
+| 120 days | 16 |
+| 150 days | 15 |
+| 180 days | 14 |
 
-## Customer risk and value segmentation
+The main analysis uses the 120-day definition.
 
-Four segments based on model risk score and historical revenue (threshold: GBP 996.98, training-derived):
+## How the prediction works
 
-| Segment | Observations | Share | Retrospective churn |
-|---|---|---|---|
-| Higher risk / higher value | 98 | 1.8% | 51.0% |
-| Higher risk / lower value | 1,018 | 18.3% | 49.2% |
-| Lower risk / higher value | 2,594 | 46.6% | 10.9% |
-| Lower risk / lower value | 1,861 | 33.4% | 25.0% |
+The model looks at customer behaviour before each snapshot date.
 
-Retrospective churn figures are observed historical outcomes, not intervention response rates. Historical revenue is used for segmentation, not as a measure of customer lifetime value or future profit.
+It uses information such as:
 
-## Retention economics simulator
+- How recently a customer purchased.
+- How often they purchased.
+- How many different purchase dates they had.
+- How much they spent.
+- How long they had been active.
+- How many different products they purchased.
 
-Three illustrative scenarios (1,000 contacts, GBP 100 contribution margin per retained customer, GBP 15 cost per contact):
+The model uses logistic regression to rank customers by their estimated risk.
 
-| Scenario | Assumed retention improvement | Expected net value |
-|---|---|---|
-| Conservative | 2% | −£13,000 |
-| Base | 20% | +£5,000 |
-| Optimistic | 30% | +£15,000 |
+These scores help compare and prioritise customers. They are **not calibrated probabilities** and should not be treated as certainty about what a customer will do.
 
-Break-even assumed retention improvement: 15%. These are scenario inputs for testing assumptions, not measured campaign results. The retention uplift is assumed, not measured from any intervention.
+## How the model was tested
 
-## Decision framework
+The project uses a time-based split so that future information does not leak into the training data.
 
-Global capacity: 200 contacts. Allocation: higher risk/higher value 98, higher risk/lower value 102, lower risk segments 0. This allocation demonstrates risk-based capacity prioritisation, not a proven financial optimum. Proposed action categories for business review. No campaign has been executed.
+| Period | Purpose | Observations |
+|---|---|---:|
+| May–December 2010 | Model training | 11,999 |
+| January–April 2011 | Time gap (embargo) | 7,067 |
+| May–August 2011 | Final independent test | 5,571 |
 
-## Monitoring and governance
+The final test period was kept separate and evaluated once.
 
-Six monitoring domains: data quality, feature/population drift, model behaviour, outcome/performance, segment/decision, governance/ownership. Includes 120-day matured outcome requirement, proposed thresholds requiring business approval, and role-based ownership with escalation procedures. Proposed monitoring thresholds are not validated operating limits.
+The model was also compared with simpler approaches using the validation periods.
 
-## Deployment architecture
+### Comparison with simpler approaches
 
-Proposed (not deployed) architecture: batch ingestion → feature engineering → model scoring → segmentation → decision engine → CRM export. Three options compared (lightweight scheduled batch recommended initially). Includes security controls, failure handling, and a five-phase implementation roadmap.
+Average Precision (AP) measures how well a model ranks customers who later meet the churn definition. Higher is better.
 
-## Reproducibility and testing
+| Approach | Average Precision |
+|---|---:|
+| Majority-class baseline | 0.2901 |
+| Recency-only | 0.3942 |
+| Frequency-only | 0.4095 |
+| Recency + frequency | 0.4210 |
+| Logistic regression | **0.4783** |
 
-- The full development test suite contains **180 tests across 10 test files**.
-- This public release intentionally excludes raw UCI transaction data (`data/raw/`), generated feature and label tables (`data/processed/`), and customer-level or intermediate research artifacts. As a result, 56 integration and artifact-verification tests depend on those excluded files and cannot run from the public repository alone.
-- To validate the **124 self-contained tests** using only assets included in this repository, run:
+These are average results across validation periods, not final test results.
 
-```powershell
-python run_public_tests.py
-```
+The logistic regression model performed better than the tested simple approaches on average.
 
-- An additional 38 revision-workspace tests (25 revision-stage + 13 synthetic fixture tests) exist in a separate workspace. These are not part of the public repository. In total, 162 distinct tests exist across both environments.
-- Synthetic fixture tests verify code logic on artificial data. They do not reproduce the original model's historical performance metrics.
+## Final test results
 
-## Limitations and responsible interpretation
+The final independent test produced the following results:
 
-- Risk scores are uncalibrated ranking scores, not individual churn probabilities.
-- Retention scenarios use assumed inputs, not measured effects.
-- Historical revenue is not customer lifetime value or profit.
-- Architecture and monitoring are proposed, not deployed.
-- No campaign has been executed.
-- Top-20% selection is per-snapshot with ceiling, not global.
-- Historical value threshold is training-derived.
-- No legal compliance certification claimed.
-- Monitoring thresholds are proposed, not validated operating limits.
+| Measure | Result |
+|---|---:|
+| Average Precision | **0.4799** |
+| ROC-AUC | **0.7664** |
+| Precision among the top 20% | **49.37%** |
+| Churn customers found in the top 20% | **42.38%** |
+| Lift among the top 20% | **2.12×** |
 
-## Data
+In simple terms, almost half of the customers selected in the highest-risk group later met the project's churn definition.
 
-Raw data is not included in this repository. See `data/README.md` for download instructions (UCI Online Retail II dataset).
+The top 20% group had about 2.12 times the churn rate of the overall test population.
 
-## Installation
+A customer-level bootstrap check gave an Average Precision range of 0.4423 to 0.5201 at the 95% confidence level.
 
-```powershell
+These results describe historical test performance. They do not guarantee future campaign results.
+
+## Customer groups
+
+Customers are divided into four groups using two measures:
+
+- **Risk:** The model's customer ranking score.
+- **Past value:** Historical purchase revenue.
+
+The spending threshold was £996.98, calculated from the training data.
+
+| Customer group | Observations | Historical churn |
+|---|---:|---:|
+| Higher risk / Higher value | 98 | 51.0% |
+| Higher risk / Lower value | 1,018 | 49.2% |
+| Lower risk / Higher value | 2,594 | 10.9% |
+| Lower risk / Lower value | 1,861 | 25.0% |
+
+The higher-risk, higher-value group is relatively small because few high-value customers also receive high-risk scores. The model therefore identifies a much larger group of higher-risk, lower-value customers.
+
+This helps show that customers do not all need the same attention.
+
+These figures are historical results, not proof that a particular retention action will work.
+
+Past revenue is used as a value indicator. It is not future profit or customer lifetime value.
+
+The counts above are customer-snapshot observations, not unique customers.
+
+## Retention planning
+
+The project includes a simple way to prepare a customer shortlist when a business has limited contact capacity.
+
+In one example, the available capacity is 200 contacts:
+
+- 98 higher-risk, higher-value observations.
+- 102 higher-risk, lower-value observations.
+- No lower-risk observations selected.
+
+This is a demonstration of risk-based prioritisation. It is not a proven financial optimum.
+
+The final choice should also consider customer consent, contact preferences, business rules, and human review.
+
+No customer campaign was executed as part of this project.
+
+## Understanding retention economics
+
+A retention campaign has costs. It only makes financial sense when the value of customers retained is greater than the cost of contacting them.
+
+The project includes an example using these assumptions:
+
+- 1,000 customer contacts.
+- £15 cost per contact.
+- £100 expected future contribution for each additional customer retained.
+
+| Assumed retention improvement | Illustrative net result |
+|---|---:|
+| 2% | −£13,000 |
+| 5% | −£10,000 |
+| 10% | −£5,000 |
+| 15% | £0 |
+| 20% | +£5,000 |
+
+The break-even point in this example is 15%.
+
+These are planning scenarios, not measured campaign results. The dataset does not contain actual campaign costs, retention improvements, or future contribution margins.
+
+The 20% scenario is an upside sensitivity example, not a measured result or recommended starting assumption.
+
+A business would need its own campaign data and financial figures before using this calculation for a real investment decision.
+
+## Monitoring and responsible use
+
+A customer ranking model should be checked regularly.
+
+The project proposes checks for:
+
+- Data quality.
+- Changes in customer behaviour.
+- Changes in model performance.
+- Delayed churn outcomes.
+- Customer group and decision patterns.
+- Ownership, review, and governance.
+
+The monitoring thresholds are proposed starting points. They have not been tested in a live business environment.
+
+The model should support business decisions, not make customer decisions on its own.
+
+## Implementation approach
+
+The recommended first step is a lightweight scheduled process:
+
+1. Prepare recent transaction data.
+2. Update customer behaviour measures.
+3. Score and rank eligible customers.
+4. Review the customer shortlist.
+5. Record decisions and monitor later outcomes.
+
+A larger cloud or enterprise setup can be considered if the business needs it.
+
+This project includes a proposed design, not a live production system. It has not been connected to a CRM, and no campaigns have been launched.
+
+## Tools used
+
+- Python
+- pandas
+- NumPy
+- scikit-learn
+- Matplotlib
+- pytest
+
+## Run the project
+
+Clone the repository and install the required packages:
+
+```bash
 pip install -r requirements.txt
 ```
 
+The original transaction data is not included. Follow the instructions in `data/README.md` before attempting the full data workflow.
+
+To run the self-contained public tests:
+
+```bash
+python run_public_tests.py
+```
+
+The public test suite contains 124 tests and passed in the published release environment.
+
+### Testing notes
+
+- The public repository includes 124 self-contained tests. All 124 passed in the published release environment.
+- 56 additional tests depend on excluded private data or protected research files and cannot run from the public repository alone.
+
+The public tests check the functionality that can be verified using the files included in this repository.
+
 ## Project structure
 
+```text
+├── data/
+│   └── README.md
+├── docs/
+│   └── Customer_Retention_Intelligence_Executive_Edition.pdf
+├── outputs/
+├── src/
+├── tests/
+├── requirements.txt
+├── run_public_tests.py
+└── README.md
 ```
-src/          Source code (pipeline stages 5-16)
-tests/        Test suite (180 tests; 124 public self-contained)
-outputs/      Approved stage outputs, figures, manifests
-data/         Data documentation (raw data excluded)
-docs/         Executive PDF and documentation
-```
 
-## License
+## Limitations
 
-This is an independent portfolio case study. Not client work or a commercial deployment.
+A few points are important when interpreting this work:
 
-## Contact
+- Churn is defined using a 120-day purchase window.
+- Model scores rank customers; they are not calibrated probabilities.
+- Historical revenue does not represent future profit.
+- Retention improvements in the financial examples are assumptions.
+- The model has not been tested in a live business.
+- Monitoring and deployment plans are proposed, not operational.
+- No campaign or customer intervention was carried out.
+- The analysis does not prove that contacting a customer will prevent churn.
 
-For questions or further discussion, contact the project author.
+## About this project
+
+This is an independent portfolio case study built using historical retail transaction data. It is not client work or a live commercial deployment.
+
+## Interested in working together?
+
+I'm **Apoorv Shukla**. I work on business analytics, forecasting, and customer intelligence solutions that help businesses understand their data and make better decisions.
+
+If you're a brand owner or agency looking to improve customer understanding, forecasting, or business decision-making, let's connect.
+
+**LinkedIn:** [Connect with Apoorv Shukla](https://www.linkedin.com/in/apoorvshukla-data)
